@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Campus Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <h2>Smart Campus</h2>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#events">Events</a>
+            <a href="#clubs">Clubs</a>
+            <a href="#services">Services</a>
+        </nav>
+
+        <button id="themeToggle" aria-pressed="false">
+            🌙 Dark Mode
+        </button>
+    </header>
+
+    <!-- Main Section -->
+    <main id="home">
+
+        <section class="welcome">
+            <h1>Welcome to Smart Campus</h1>
+            <p>Your one-stop destination for campus updates and activities.</p>
+        </section>
+
+        <!-- Dashboard Cards -->
+        <section class="dashboard">
+
+            <h2>Campus Dashboard</h2>
+
+            <div class="card-container">
+
+                <!-- Events Card -->
+                <div class="card" id="events">
+                    <h3>📅 Campus Events</h3>
+                    <p>Stay updated with upcoming college events and activities.</p>
+                    <span>Next Event: Tech Fest</span>
+                </div>
+
+                <!-- Clubs Card -->
+                <div class="card" id="clubs">
+                    <h3>🎓 Student Clubs</h3>
+                    <p>Explore student clubs and participate in various activities.</p>
+                    <span>Join Your Favourite Club</span>
+                </div>
+
+                <!-- Announcements Card -->
+                <div class="card" id="announcements">
+                    <h3>📢 Announcements</h3>
+                    <span class="urgent">Important</span>
+                    <p>Semester examination schedule has been announced.</p>
+                    <span>Check the Notice Board</span>
+                </div>
+
+                <!-- Services Card -->
+                <div class="card" id="services">
+                    <h3>🏫 Campus Services</h3>
+                    <p>Access library, transport, cafeteria and other campus services.</p>
+                    <span>Explore Services</span>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Smart Campus Dashboard | All Rights Reserved</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,256 @@
+
+/* CSS Variables - Light Mode */
+
+:root {
+    --primary-color: #2563eb;
+    --bg-color: #f1f5f9;
+    --card-bg: white;
+    --text-color: #1e293b;
+    --border-color: #cbd5e1;
+    --shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* Dark Mode Variables */
+
+[data-theme="dark"] {
+    --primary-color: #60a5fa;
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --text-color: #f1f5f9;
+    --border-color: #475569;
+    --shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+/* General Styling */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.4s, color 0.4s;
+}
+
+/* Header */
+
+header {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 18px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+header h2 {
+    margin: 0;
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+/* Theme Toggle Button */
+
+button {
+    background-color: white;
+    color: #1e293b;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+button:focus-visible,
+nav a:focus-visible {
+    outline: 3px solid #f59e0b;
+    outline-offset: 4px;
+}
+
+/* Welcome Section */
+
+.welcome {
+    text-align: center;
+    padding: 35px 15px;
+}
+
+.welcome h1 {
+    color: var(--primary-color);
+}
+
+/* Dashboard */
+
+.dashboard {
+    padding: 20px 30px 40px;
+    text-align: center;
+}
+
+.dashboard h2 {
+    margin-bottom: 25px;
+}
+
+/* Container Query Setup */
+
+.dashboard {
+    container-type: inline-size;
+    container-name: dashboard;
+}
+
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    text-align: left;
+}
+
+/* Cards */
+
+.card {
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    padding: 25px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+
+    opacity: 0;
+    animation: appear 0.8s ease forwards;
+
+    transition: transform 0.3s, box-shadow 0.3s,
+                background-color 0.4s, color 0.4s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.card h3 {
+    color: var(--primary-color);
+}
+
+.card span {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* Animation */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Staggered Entrance Animation */
+
+.card:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.card:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.card:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.card:nth-child(4) {
+    animation-delay: 0.4s;
+}
+
+/* :has() Selector */
+
+.card:has(.urgent) {
+    border: 2px solid #ef4444;
+}
+
+/* Urgent Announcement */
+
+.urgent {
+    color: #ef4444;
+    background-color: #fee2e2;
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+/* Container Queries */
+
+@container dashboard (max-width: 650px) {
+    .card-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Responsive Design */
+
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .dashboard {
+        padding: 15px;
+    }
+}
+
+/* Reduced Motion Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .card {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Footer */
+
+footer {
+    background-color: var(--primary-color);
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
